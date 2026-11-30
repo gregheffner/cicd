@@ -50,7 +50,7 @@ spec:
               topologyKey: kubernetes.io/hostname
       containers:
         - name: radar
-          image: technotuba/radar@sha256:e4d5698ab221baab42198464b6ef21f0991868ef763ae3790a3ded22385527a6
+          image: technotuba/radar@sha256:65e308936cce021212b1e6b23886a0b6845415e5c2388e2d763a9e1195ec612d
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
