@@ -51,7 +51,7 @@ spec:
           value: '5000'
         - name: CONT_WHEN_CACHE_NOT_READY
           value: 'false'
-        image: ghcr.io/flannel-io/flannel:v0.28.9
+        image: ghcr.io/flannel-io/flannel:v0.28.11
         imagePullPolicy: IfNotPresent
         name: kube-flannel
         # 2026-09-24 (Kyverno require-resource-limits): 14d Datadog working_set p95 58.4Mi,
@@ -104,7 +104,7 @@ spec:
         - /etc/cni/net.d/10-flannel.conflist
         command:
         - cp
-        image: ghcr.io/flannel-io/flannel:v0.28.9
+        image: ghcr.io/flannel-io/flannel:v0.28.11
         imagePullPolicy: IfNotPresent
         name: install-cni
         resources: {}
