@@ -127,7 +127,7 @@ spec:
               mountPath: /etc/datadog-agent/conf.d/esxi.d
               readOnly: true
       image:
-        name: gcr.io/datadoghq/cluster-agent:7.82.3
+        name: gcr.io/datadoghq/cluster-agent:7.86.0
         pullPolicy: IfNotPresent
     nodeAgent:
       extraConfd:
@@ -240,7 +240,7 @@ spec:
         # cluster agent stayed on the operator default (7.64.3). An 18-version skew
         # broke the orchestrator node-UID lookup (404) and is unsupported: Datadog
         # requires the cluster agent to be >= the node agents.
-        name: gcr.io/datadoghq/agent:7.82.3-full
+        name: gcr.io/datadoghq/agent:7.86.0-full
         pullPolicy: IfNotPresent
       containers:
         agent:
