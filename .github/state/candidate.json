@@ -1,19 +1,19 @@
 {
   "schema": 3,
-  "immutable_tag": "v2026.11.30",
-  "digest": "sha256:c16824e39e28163e9b58dbe7fc331d6820feb700bfc4d22183ac15df1830819a",
-  "image_ref": "technotuba/nginx@sha256:c16824e39e28163e9b58dbe7fc331d6820feb700bfc4d22183ac15df1830819a",
+  "immutable_tag": "v2026.12.04",
+  "digest": "sha256:a5409706d9deb83f805372c36806f399c466bdc55d3366faf508eda210d2e94f",
+  "image_ref": "technotuba/nginx@sha256:a5409706d9deb83f805372c36806f399c466bdc55d3366faf508eda210d2e94f",
   "standby_color": "blue",
   "standby_object": "deployment/nginx-web-blue",
   "standby_file": "prod/nginx-blue.yaml",
   "live_color_at_build": "green",
-  "build_timestamp_utc": "2026-11-30T19:58:20Z",
-  "build_epoch": 1796068700,
+  "build_timestamp_utc": "2026-12-04T16:11:31Z",
+  "build_epoch": 1796400691,
   "build_scan_status": "pass",
   "cosign_signed": true,
-  "promote_eligible_after_epoch": 1796327900,
+  "promote_eligible_after_epoch": 1796659891,
   "state": "soaking",
   "flip_committed_sha": null,
   "promoted_timestamp_utc": null,
-  "run_url": "https://github.com/gregheffner/cicd/actions/runs/46500701931"
+  "run_url": "https://github.com/gregheffner/cicd/actions/runs/47372873905"
 }
