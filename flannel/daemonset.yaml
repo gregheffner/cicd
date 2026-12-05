@@ -56,7 +56,8 @@ spec:
         name: kube-flannel
         # 2026-09-24 (Kyverno require-resource-limits): 14d Datadog working_set p95 58.4Mi,
         # peak 58.7Mi (very flat). Limit = 2x p95. An OOM kill here takes pod networking
-        # down on that node, so roll it one node at a time (updateStrategy is OnDelete).
+        # down on that node, so roll it one node at a time (updateStrategy: RollingUpdate
+        # with maxUnavailable 1 since 2026-12-05; was OnDelete + manual gated pod deletes).
         resources:
           requests:
             cpu: 100m
@@ -149,4 +150,17 @@ spec:
           type: FileOrCreate
         name: xtables-lock
   updateStrategy:
-    type: OnDelete
+    # Owner decision 2026-12-05: OnDelete -> RollingUpdate, maxUnavailable 1.
+    # Why: the 11-30 KEV image bump (v0.28.9 -> v0.28.11) merged + synced but the pods
+    # never converged — under OnDelete only a manual pod delete picks up a new template,
+    # and the "~weekly rotation" expected to converge them turned out to be in-place
+    # container restarts at the Saturday patching reboots (restarts keep the pod's pinned
+    # image; only pod re-creation converges). Converged manually 12-05 (4/4 on v0.28.11,
+    # gated roll, gates verified). RollingUpdate + maxUnavailable 1 keeps the
+    # one-node-at-a-time blast radius while making "merge + ArgoCD sync = intended
+    # rollout" true; the ArgoCD app stays manual-sync, so a human still gates when
+    # anything moves. Record: image-kev-remediation README addendum 2026-12-05 +
+    # Projects/Monitoring/Notes/2026-12-05 Weekly Patching Verification (vault).
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
