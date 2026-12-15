@@ -238,7 +238,7 @@ spec:
               name: nginx-logs
       containers:
         - name: nginx
-          image: technotuba/nginx@sha256:a5409706d9deb83f805372c36806f399c466bdc55d3366faf508eda210d2e94f # P0: pinned to current running digest
+          image: technotuba/nginx@sha256:2d2b0017ae744f74529f9e008fb9b264b94ed2a70589de337eb08894a0974f46 # P0: pinned to current running digest
           imagePullPolicy: IfNotPresent # P0: was Always
           securityContext: # harden: non-root, read-only rootfs, no caps (listeners now >=1024)
             runAsNonRoot: true
