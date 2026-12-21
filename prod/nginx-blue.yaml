@@ -237,7 +237,7 @@ spec:
               subPath: nginx-404.conf
       containers:
         - name: nginx
-          image: technotuba/nginx@sha256:a5409706d9deb83f805372c36806f399c466bdc55d3366faf508eda210d2e94f # P0: pinned to current running digest
+          image: technotuba/nginx@sha256:86e5cbe4998c55a8a8a6948ba69d2c6cfc68fb15127a2a04f08edf908a9db5e4 # P0: pinned to current running digest
           imagePullPolicy: IfNotPresent # P0: was Always
           securityContext: # harden: non-root, read-only rootfs, no caps (listeners now >=1024)
             runAsNonRoot: true

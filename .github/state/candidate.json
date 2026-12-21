@@ -12,8 +12,8 @@
   "build_scan_status": "pass",
   "cosign_signed": true,
   "promote_eligible_after_epoch": 1797862309,
-  "state": "promoting",
-  "flip_committed_sha": null,
-  "promoted_timestamp_utc": null,
+  "state": "promoted",
+  "flip_committed_sha": "9f58bbd49327769f1bf62151b49a148cef1d1182",
+  "promoted_timestamp_utc": "2026-12-21T16:59:41Z",
   "run_url": "https://github.com/gregheffner/cicd/actions/runs/50312288235"
 }
